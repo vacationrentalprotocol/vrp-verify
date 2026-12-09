@@ -1,7 +1,7 @@
 // Exercise EVERY JWS-level reason code, not only the subset the committed
 // vectors cover (the vectors exercise null, signature_mismatch, and
 // kid_not_in_jwks). This upgrades the "same code vocabulary" claim from
-// asserted to demonstrated for all seven codes.
+// asserted to demonstrated for all seven codes (eight since the local crit correction of 2026-12-09).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -127,4 +127,33 @@ test("genuinely expired stays expired (vector 02 unchanged)", () => {
   assert.equal(r.status, Status.EXPIRED);
   assert.equal(r.code, null);
   assert.equal(r.fresh, false);
+});
+
+// RFC 7515 §4.1.11 (local correction 2026-12-09): an extension listed in
+// `crit` that this verifier does not understand makes the JWS invalid. The
+// same extension, present but not critical, is ignored as before.
+test("unsupported_crit: a listed extension the verifier does not understand", () => {
+  const [, p] = goodJws.split(".");
+  const plain = { alg: "EdDSA", typ: "JWT", kid: KID, "x-test": "non-critical" };
+  const plainJws = signRawSegments(b64url(JSON.stringify(plain)), p);
+  assert.equal(verifyCompactJws(plainJws, jwks).valid, true, "non-critical extension stays accepted");
+  const critical = signRawSegments(b64url(JSON.stringify({ ...plain, crit: ["x-test"] })), p);
+  assert.equal(reasonOf(critical), Reason.UNSUPPORTED_CRIT);
+});
+
+test("unsupported_crit: a malformed crit is refused", () => {
+  const [, p] = goodJws.split(".");
+  const base = { alg: "EdDSA", typ: "JWT", kid: KID, "x-test": "v" };
+  for (const crit of [[], "x-test", [1], ["x-test", "x-test"], ["alg"], ["x-absent"]]) {
+    const jws = signRawSegments(b64url(JSON.stringify({ ...base, crit })), p);
+    assert.equal(reasonOf(jws), Reason.UNSUPPORTED_CRIT, JSON.stringify(crit));
+  }
+});
+
+test("unsupported_crit: verifyOffer reports it as invalid", () => {
+  const [, p] = goodJws.split(".");
+  const jws = signRawSegments(b64url(JSON.stringify({ alg: "EdDSA", typ: "JWT", kid: KID, "x-test": "v", crit: ["x-test"] })), p);
+  const r = verifyOffer({ envelope: { ...base.input, signature: { ...base.input.signature, jws } }, jwks, now: base.clock });
+  assert.equal(r.code, Reason.UNSUPPORTED_CRIT);
+  assert.equal(r.status, Status.INVALID);
 });
