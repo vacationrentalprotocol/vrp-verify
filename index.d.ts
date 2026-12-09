@@ -11,6 +11,7 @@ export type ReasonCode =
   | "unsupported_key"
   | "signature_mismatch"
   | "malformed_payload"
+  | "unsupported_crit"
   | "no_jws"
   | "payload_offer_mismatch"
   | "valid_until_unusable"
@@ -78,6 +79,7 @@ export declare const Reason: {
   readonly UNSUPPORTED_KEY: "unsupported_key";
   readonly SIGNATURE_MISMATCH: "signature_mismatch";
   readonly MALFORMED_PAYLOAD: "malformed_payload";
+  readonly UNSUPPORTED_CRIT: "unsupported_crit";
   readonly NO_JWS: "no_jws";
   readonly PAYLOAD_OFFER_MISMATCH: "payload_offer_mismatch";
   readonly VALID_UNTIL_UNUSABLE: "valid_until_unusable";

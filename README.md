@@ -80,6 +80,10 @@ gate is closed** (`domain_unknown`, `host_owned_unknown`, `asked_stay_unknown`):
 an offer whose domain is not checked, or whose stay cannot be compared with the
 stay asked for, is unknown (§2, §7, §9), never safe to quote.
 
+### Changed in 0.3.2
+
+`verifyOffer()` now returns `invalid` with code `unsupported_crit` when a signed offer lists an unsupported extension in the protected `crit` header. An otherwise valid offer with the same extension still verifies when the extension is not listed in `crit`.
+
 ### Changed in 0.3.1
 
 Up to 0.3.0, `verifyCompactJws()` and `verifyOffer()` used whichever key in the

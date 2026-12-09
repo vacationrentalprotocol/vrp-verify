@@ -61,6 +61,7 @@ const HUMAN = {
   [Reason.UNSUPPORTED_KEY]: "the resolved key is not an Ed25519 OKP key that names its alg EdDSA",
   [Reason.SIGNATURE_MISMATCH]: "the signature does not verify against the resolved key",
   [Reason.MALFORMED_PAYLOAD]: "the signed payload is not valid JSON",
+  [Reason.UNSUPPORTED_CRIT]: "the JWS header's crit lists an extension this verifier does not understand, or is malformed (RFC 7515 §4.1.11)",
   [Reason.NO_JWS]: "no compact JWS was found on the envelope",
   [Reason.PAYLOAD_OFFER_MISMATCH]: "the signed payload does not match the enclosed offer",
   [Reason.VALID_UNTIL_UNUSABLE]:

@@ -41,11 +41,12 @@ export const Status = Object.freeze({
 /**
  * Reason codes.
  *
- * The first seven are JWS-level codes returned by `verifyCompactJws()`. They
+ * The first eight are JWS-level codes returned by `verifyCompactJws()`. They
  * use the same code vocabulary as the reference verifier behind the published
  * VRP conformance vectors (examples/conformance/offer/ in the vrp-spec
  * repository); the vectors themselves exercise a subset of them, and this
- * package's own tests exercise all seven. The rest are offer-level codes
+ * package's own tests exercise all eight (`unsupported_crit` since the local
+ * correction of 2026-12-09). The rest are offer-level codes
  * raised by `verifyOffer()` only. The lifetime codes (0.3.0) use the
  * vocabulary of the VRP offer-rules vectors (examples/conformance/offer-rules/);
  * `valid_until_unusable` is this package's older name for the vectors'
@@ -60,6 +61,9 @@ export const Reason = Object.freeze({
   UNSUPPORTED_KEY: "unsupported_key",
   SIGNATURE_MISMATCH: "signature_mismatch",
   MALFORMED_PAYLOAD: "malformed_payload",
+  // RFC 7515 §4.1.11: the header's `crit` lists an extension this verifier
+  // does not understand, or is malformed (local correction 2026-12-09).
+  UNSUPPORTED_CRIT: "unsupported_crit",
   // Offer-level (verifyOffer only)
   NO_JWS: "no_jws",
   PAYLOAD_OFFER_MISMATCH: "payload_offer_mismatch",
