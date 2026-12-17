@@ -1,3 +1,5 @@
+<p><img src="https://raw.githubusercontent.com/vacationrentalprotocol/.github/main/profile/vrp-header.svg" alt="Vacation Rental Protocol (VRP)" width="100%"></p>
+
 # @vacationrentalprotocol/vrp-verify
 
 A tiny, **zero-dependency** verifier for [VRP](https://vacationrentalprotocol.com)
