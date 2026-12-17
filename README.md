@@ -33,6 +33,36 @@ npm install @vacationrentalprotocol/vrp-verify
 
 Requires Node.js >= 18.
 
+## Try it in one minute
+
+No network, account or live node is needed. The repository contains signed
+test cases from the [VRP conformance vectors](https://github.com/vacationrentalprotocol/vrp-spec/tree/main/examples/conformance).
+Each test case includes its own public key set, evaluation clock and expected
+result.
+
+```sh
+git clone --depth 1 https://github.com/vacationrentalprotocol/vrp-verify.git
+cd vrp-verify
+node examples/verify-vectors.mjs
+```
+
+Expected output:
+
+```text
+ok   01-valid-fresh.json          verified
+ok   02-valid-expired.json        expired
+ok   03-tampered-signature.json   signature_mismatch
+ok   04-unknown-kid.json          kid_not_in_jwks
+ok   05-wrong-key.json            signature_mismatch
+
+All 5 results match the expected results in the test cases.
+```
+
+A valid offer is `verified`. A valid offer whose lifetime has passed is
+`expired`. A changed offer, an unknown key and the wrong key are refused.
+This example checks the signature and freshness only. Before an application
+quotes an offer, it also runs `quoteChecks()` as shown below.
+
 ## Usage
 
 ```js
